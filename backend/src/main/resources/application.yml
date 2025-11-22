@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: Attendance Tracking System
+
+  datasource:
+    url: jdbc:mariadb://localhost:3306/attendance_db?sessionVariables=FOREIGN_KEY_CHECKS=0
+    username: attendance_user
+    password: attendance_pass
+    driver-class-name: org.mariadb.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MariaDBDialect
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data.sql
+      encoding: UTF-8
+      platform: mariadb
+      continue-on-error: false
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  error:
+    include-message: always
+    include-binding-errors: always
+
+jwt:
+  secret: YXR0ZW5kYW5jZV90cmFja2luZ19zeXN0ZW1fc2VjcmV0X2tleV9mb3Jfand0X3Rva2VuX2dlbmVyYXRpb25fMjAyNF9zZWN1cmU=
+  expiration: 86400000
+
+logging:
+  level:
+    com.attendance: INFO
+    org.springframework.web: INFO
+    org.hibernate: WARN
